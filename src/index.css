@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-brand-50: #fdf8f6;
+  --color-brand-100: #fbece6;
+  --color-brand-200: #f7d9cd;
+  --color-brand-500: #e67e5f;
+  --color-brand-600: #d16345;
+  --color-brand-700: #b04d33;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-50 text-slate-900 font-sans antialiased;
+  }
+  
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.mobile-container {
+  @apply max-w-md mx-auto min-h-screen bg-brand-50 relative overflow-hidden flex flex-col;
+}
+
+.nav-item-active {
+  @apply text-brand-600;
+}
+
+.markdown-body {
+  @apply space-y-2;
+}
+
+.markdown-body p {
+  @apply mb-2 last:mb-0;
+}
+
+.markdown-body strong {
+  @apply font-bold;
+}
+
+.markdown-body em {
+  @apply italic;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-4 space-y-1;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-4 space-y-1;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-serif font-bold mt-4 mb-2;
+}
+
+.markdown-body h1 { @apply text-xl; }
+.markdown-body h2 { @apply text-lg; }
+.markdown-body h3 { @apply text-base; }
+
+

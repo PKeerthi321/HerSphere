@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email']) &&
+             data.uid is string &&
+             data.email is string;
+    }
+
+    function isValidHealthProfile(data) {
+      return data.keys().hasAny(['age', 'skinType', 'hairType']);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /profile/health {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /skin_analyses/{analysisId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /period_logs/{logId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /nutrition_logs/{logId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /workouts/{workoutId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /chats/{chatId} {
+        allow read, write: if isOwner(userId);
+        
+        match /messages/{messageId} {
+          allow read, write: if isOwner(userId);
+        }
+      }
+
+      match /hair_progress/{progressId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

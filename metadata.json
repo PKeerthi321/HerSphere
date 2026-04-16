@@ -1,0 +1,6 @@
+{
+  "name": "HerSphere AI",
+  "description": "A comprehensive AI-powered personalized wellness assistant for women, covering health, skincare, haircare, nutrition, fitness, and hormonal wellness.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["AI Health Advisor", "Skin Analysis", "Period Tracking", "Nutrition Coaching"]
+}

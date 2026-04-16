@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Basic user authentication and profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "HealthProfile": {
+      "title": "Health Profile",
+      "description": "Detailed health and wellness profile for personalization",
+      "type": "object",
+      "properties": {
+        "age": { "type": "number" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "skinType": { "type": "string", "enum": ["dry", "oily", "combination", "normal", "sensitive"] },
+        "hairType": { "type": "string" },
+        "lifestyle": { "type": "string", "enum": ["sedentary", "lightly_active", "moderately_active", "very_active"] },
+        "dietType": { "type": "string" },
+        "medicalConditions": { "type": "array", "items": { "type": "string" } },
+        "periodCycleLength": { "type": "number" },
+        "lastPeriodDate": { "type": "string", "format": "date" }
+      }
+    },
+    "SkinAnalysis": {
+      "title": "Skin Analysis",
+      "description": "Results of AI skin analysis",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "concerns": { "type": "array", "items": { "type": "string" } },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "acne": { "type": "number" },
+            "dryness": { "type": "number" },
+            "pigmentation": { "type": "number" }
+          }
+        }
+      }
+    },
+    "PeriodLog": {
+      "title": "Period Log",
+      "description": "Daily tracking of menstrual cycle symptoms and mood",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "flow": { "type": "string", "enum": ["none", "light", "medium", "heavy"] },
+        "mood": { "type": "string" },
+        "symptoms": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "NutritionLog": {
+      "title": "Nutrition Log",
+      "description": "Daily food and water intake",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "meals": { "type": "array", "items": { "type": "object" } },
+        "waterIntake": { "type": "number" },
+        "calories": { "type": "number" },
+        "nutrients": {
+          "type": "object",
+          "properties": {
+            "iron": { "type": "number" },
+            "calcium": { "type": "number" },
+            "protein": { "type": "number" }
+          }
+        }
+      }
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "Planned or completed fitness activities",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "duration": { "type": "number" },
+        "intensity": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "date": { "type": "string", "format": "date" }
+      }
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message in a chat thread",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "HairProgress": {
+      "title": "Hair Progress",
+      "description": "Log of hair health progress over time",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "photoUrl": { "type": "string" },
+        "thickness": { "type": "number" },
+        "improvements": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/users/{userId}/profile/health": {
+      "schema": "HealthProfile",
+      "description": "Detailed health profile"
+    },
+    "/users/{userId}/skin_analyses/{analysisId}": {
+      "schema": "SkinAnalysis",
+      "description": "History of skin analyses"
+    },
+    "/users/{userId}/period_logs/{logId}": {
+      "schema": "PeriodLog",
+      "description": "Daily period tracking logs"
+    },
+    "/users/{userId}/nutrition_logs/{logId}": {
+      "schema": "NutritionLog",
+      "description": "Daily nutrition logs"
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "Fitness activities"
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages in a chat thread"
+    },
+    "/users/{userId}/hair_progress/{progressId}": {
+      "schema": "HairProgress",
+      "description": "History of hair health progress"
+    }
+  }
+}
